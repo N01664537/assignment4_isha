@@ -1,0 +1,43 @@
+{{!— Edit Movie Form —}}
+
+<h1>Edit Movie</h1>
+
+{{#if error}}
+  <div class="alert alert-danger" style="color:red; margin-bottom: 10px;">
+    {{error}}
+  </div>
+{{/if}}
+
+<form action="/movies/edit/{{movie._id}}" method="POST">
+  <div>
+    <label>Movie ID:</label><br>
+    <input
+      type="number"
+      name="Movie_ID"
+      value="{{movie.Movie_ID}}"
+      required
+    >
+  </div>
+  <div>
+    <label>Title:</label><br>
+    <input
+      type="text"
+      name="Title"
+      value="{{movie.Title}}"
+      required
+    >
+  </div>
+  <div>
+    <label>Released:</label><br>
+    <input
+      type="date"
+      name="Released"
+      value="{{movie.Released}}"
+    >
+  </div>
+  <br>
+  <button type="submit">Update Movie</button>
+</form>
+
+<br>
+<a href="/movies/{{movie._id}}">Back to Movie Details</a> | <a href="/movies">Back to All Movies</a>

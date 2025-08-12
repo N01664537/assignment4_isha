@@ -1,0 +1,40 @@
+<h1>All Movies</h1>
+
+<form method="GET" action="/movies">
+  <input type="text" name="search" placeholder="Search by Title" value="{{search}}" />
+  <button type="submit">Search</button>
+  {{#if search}}
+    <a href="/movies">Clear</a>
+  {{/if}}
+</form>
+
+{{#if movies.length}}
+  <table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Movie_ID</th>
+        <th>Title</th>
+        <th>Released</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each movies}}
+        <tr>
+          <td>{{Movie_ID}}</td>
+          <td>{{Title}}</td>
+          <td>{{Released}}</td>
+          <td>
+            <a href="/movies/{{_id}}">View</a> |
+            <a href="/movies/edit/{{_id}}">Edit</a> |
+            <form action="/movies/delete/{{_id}}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this movie?');">
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{else}}
+  <p>No movies found.</p>
+{{/if}}
